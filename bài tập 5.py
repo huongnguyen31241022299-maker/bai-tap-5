@@ -44,3 +44,27 @@ set_1 = {1, 2, 3, 4, 5, 6, 7}
 set_2 = {5, 4, 3, 2, 1, 8, 9}
 print(set_2 - set_1)
 print(set_1 - set_2)
+# Restructuring the company data: Suppose you have a dictionary that contains information about employees at a company. Each employee is identified by an ID number, and their information includes their name, department, and salary. You want to create a nested dictionary that groups employees by department so that you can easily see the names and salaries of all employees in each department.
+# Write a Python program that when given a dictionary, employees, outputs a nested dictionary, dept_employees, which groups employees by department.
+employees = {
+    101: {"name": "Alice", "department": "HR", "salary": 50000},
+    102: {"name": "Bob", "department": "IT", "salary": 60000},
+    103: {"name": "Charlie", "department": "Finance", "salary": 55000},
+    104: {"name": "David", "department": "IT", "salary": 65000},
+    105: {"name": "Eve", "department": "HR", "salary": 52000}
+}
+
+dept_employees = {}
+
+for emp_id, info in employees.items():
+    dept = info["department"]
+    if dept not in dept_employees:
+        dept_employees[dept] = {}   # create new department
+    dept_employees[dept][info["name"]] = info["salary"]
+
+print("Employees grouped by department:")
+for dept, emps in dept_employees.items():
+    print(f"\n{dept}:")
+    for name, salary in emps.items():
+        print(f"  {name}: {salary}")
+
